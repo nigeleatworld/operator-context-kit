@@ -6,6 +6,8 @@ Keep Claude Code, Codex, Cursor, Gemini, and similar tools aligned across projec
 
 **No database. No server. No MCP. No framework. Files.**
 
+![Operator Context Kit demo](demo/operator-context-kit.gif)
+
 ## The Problem
 
 AI agents are strong in the moment and weak at continuity. If you use them seriously, you know the moment:

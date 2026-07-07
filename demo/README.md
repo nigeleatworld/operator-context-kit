@@ -20,7 +20,15 @@ The script demonstrates:
 
 ## Recording A GIF
 
-One simple option:
+This repo includes a generated terminal-style GIF:
+
+```bash
+python3 demo/render_gif.py
+```
+
+That writes `demo/operator-context-kit.gif`.
+
+To record a real terminal session instead, one simple option is:
 
 ```bash
 asciinema rec /tmp/operator-context-kit.cast -c "bash demo/demo.sh"
@@ -28,4 +36,3 @@ agg /tmp/operator-context-kit.cast demo/operator-context-kit.gif
 ```
 
 If you do not use `asciinema` and `agg`, record the same command with your preferred terminal recorder.
-
