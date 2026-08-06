@@ -1,5 +1,30 @@
 # Operator Context Kit
 
+> **Archived: this is a snapshot from July 2026, not a maintained project.**
+>
+> I built this by packaging the memory system I actually use to run Claude Code
+> and Codex across two Macs. It works, and everything below is real. But I kept
+> using the live system after publishing this, and it has since moved past what
+> is written here, in ways that matter:
+>
+> - **Concurrent sessions clobber each other.** Two agents in one working tree
+>   means whichever saves first commits the other's half-finished work. I hit
+>   this repeatedly. The mitigation is a pre-commit guard that refuses a commit
+>   whose tests fail, plus either separate git worktrees or the discipline of
+>   running one agent at a time. Nothing here warns you about it.
+> - **Treat the remote as the source of truth and the machine as a cache.** The
+>   two-machine example below is right about syncing, but the useful invariant
+>   is narrower: nothing should exist in only one place. What matters is an
+>   audit that flags anything with no remote, not cloning everything everywhere.
+> - **Have a second model review the first.** Routing work to a different model
+>   for adversarial review, including on images, changed more outcomes for me
+>   than any part of this kit.
+> - **Never let an agent report work it did not do.** "Committed and pushed" has
+>   to mean a tool call ran, or cross-machine handoff quietly breaks.
+>
+> Read this as a working starting point and a record of what I thought in July
+> 2026, not as current advice. Take the ideas, expect to outgrow them.
+
 A Git-based memory and handoff system for people who run AI agents every day.
 
 Keep Claude Code, Codex, Cursor, Gemini, and similar tools aligned across projects, sessions, and machines, using nothing but plain Markdown and Git.
